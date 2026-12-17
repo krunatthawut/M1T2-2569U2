@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>แบบทดสอบท้ายหน่วยที่ 2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai&#43;Jamjuree:wght@500;600;700&amp;family=Sarabun:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap">
 <style>
 :root{--ink:#1B2550;--soft:#5A6488;--bg:#EEF1F8;--paper:#fff;--omr:#E2668F;--omr2:#F7D3DF;--omr3:#FDF3F6;--blue:#2F5BEA;--blue2:#E7EDFF;--hi:#FFE45C;--bad:#C6283B;--ok:#14804A;--line:#D5DBEA;--d:"Bai Jamjuree","Noto Sans Thai",sans-serif;--b:"Sarabun","Noto Sans Thai",sans-serif}
 *{box-sizing:border-box}
@@ -22,7 +22,7 @@ button{cursor:pointer;touch-action:manipulation}
 .btn:hover{background:#2348C4}.btn:disabled{opacity:.55;cursor:default}
 .btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.ghost:hover{background:var(--blue2)}
 .btn.wide{width:100%}
- 
+/* หัวกระดาษคำตอบ */
 .sheet{max-width:760px;margin:0 auto;padding:28px 16px 48px}
 .paper{background:var(--paper);border:2px solid var(--omr);border-radius:6px;position:relative}
 .paper:before{content:"";position:absolute;left:-2px;top:-2px;bottom:-2px;width:14px;background:repeating-linear-gradient(var(--ink) 0 5px,transparent 5px 18px);border-radius:6px 0 0 6px}
@@ -39,14 +39,14 @@ button{cursor:pointer;touch-action:manipulation}
 .rules{margin:0;padding:0 0 0 20px}.rules li{margin:5px 0}
 .msg{margin:0;padding:12px 24px 12px 34px;background:#FDECEE;color:var(--bad);font-weight:600}
 .pfoot{padding:18px 24px 22px 34px}
- 
+/* รอสอบ */
 .wait{text-align:center;padding:34px 24px 10px 34px}
 .wait .big{font:700 34px/1.3 var(--d);margin:10px 0}
 .pulse{display:inline-flex;gap:9px}.pulse b{width:20px;height:20px;border-radius:50%;border:2px solid var(--omr);animation:fill 2.4s infinite}
 .pulse b:nth-child(2){animation-delay:.4s}.pulse b:nth-child(3){animation-delay:.8s}.pulse b:nth-child(4){animation-delay:1.2s}
 @keyframes fill{0%,60%,100%{background:#fff}20%,40%{background:var(--ink);border-color:var(--ink)}}
 .kv{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;color:var(--soft)}.kv b{color:var(--ink)}
- 
+/* สอบ */
 #exam{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .bar{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;display:flex;align-items:center;gap:16px;padding:10px 20px}
 .bar .who{flex:1;min-width:0;line-height:1.35}.bar .who b{display:block;font-family:var(--d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -73,7 +73,7 @@ button{cursor:pointer;touch-action:manipulation}
 .row u.on{background:var(--ink);border-color:var(--ink);color:var(--ink)}
 .save{font-size:15px;color:var(--soft);margin:10px 4px 0}.save.off{color:var(--bad);font-weight:600}
 .wm{position:absolute;inset:-40%;pointer-events:none;transform:rotate(-22deg);display:flex;flex-wrap:wrap;gap:46px 60px;align-content:flex-start;opacity:.075;font:600 17px/1 var(--d);white-space:nowrap;overflow:hidden}
- 
+/* แถบประกาศ ปักธง ผลสอบ */
 .ann{background:var(--hi);color:var(--ink);padding:11px 20px;display:flex;gap:14px;align-items:center;justify-content:center;font-weight:600}.ann button{background:var(--ink);color:#fff;border:0;border-radius:8px;min-height:40px;padding:6px 14px;font:600 15px/1.2 var(--d)}
 .ann.red{background:var(--bad);color:#fff}
 .flag{font:600 16px/1.3 var(--d);background:#fff;border:1.5px solid var(--line);border-radius:8px;min-height:42px;padding:6px 14px}.flag[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -82,13 +82,15 @@ button{cursor:pointer;touch-action:manipulation}
 .f label.ck{display:flex;gap:12px;align-items:flex-start;font:600 17px/1.6 var(--b);margin:0;cursor:pointer}.ck input{flex:none;width:24px;height:24px;margin:3px 0 0;accent-color:var(--ink)}
 .ref{display:inline-block;border:1.5px dashed var(--omr);border-radius:6px;padding:6px 16px;font:700 22px/1.4 var(--d);letter-spacing:.08em}
 .prog{height:14px;border-radius:7px;background:var(--omr2);overflow:hidden;margin:14px auto;max-width:420px}.prog i{display:block;height:100%;background:var(--ink)}
-.sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}.sum button{border:2px solid var(--ok);color:var(--ok);background:#fff;border-radius:8px;min-height:46px;font:700 17px/1 var(--d)}.sum button.x{border-color:var(--bad);color:#fff;background:var(--bad)}
+.sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}.sum button{border:2px solid var(--ok);color:#fff;background:var(--ok);border-radius:8px;min-height:46px;font:700 17px/1 var(--d)}.tabs{margin-bottom:2px}.sum button.x{border-color:var(--bad);color:#fff;background:var(--bad)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{border:1.5px solid var(--line);background:#fff;border-radius:8px;min-height:44px;padding:8px 16px;font:600 16px/1.2 var(--d)}.tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.rv{padding:20px 24px 20px 34px;border-bottom:1px solid var(--omr2);scroll-margin-top:10px}.rv .qt{font-size:19px;margin:8px 0 12px}.res{font:700 17px/1.3 var(--d)}.res.g{color:var(--ok)}.res.b{color:var(--bad)}
+.rv{margin:0 16px 16px 30px;border:2px solid var(--ok);border-radius:10px;overflow:hidden;scroll-margin-top:10px}.f+.rv{margin-top:16px}.rv.bad{border-color:var(--bad)}.rv .in{padding:14px 18px 16px}.rv .qt{font-size:19px;margin:0 0 12px}
+.res{font:700 18px/1.4 var(--d);background:var(--ok);color:#fff;padding:9px 18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px}.rv.bad .res{background:var(--bad)}
+.tot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--ink);border-radius:10px;margin:0 auto 16px;max-width:600px;overflow:hidden}.tot div{padding:14px 8px}.tot div+div{border-left:1.5px solid var(--line)}.tot dt{color:var(--soft);font-size:16px}.tot dd{margin:0;font:700 34px/1.25 var(--d);font-variant-numeric:tabular-nums}.tot dd.s{font-size:25px;line-height:1.7}.tot .g{color:var(--ok)}.tot .b{color:var(--bad)}
 .an{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:9px;padding:9px 13px;margin-bottom:7px}.an>span{flex:1;min-width:0;overflow-wrap:anywhere}.an b.t{flex:none;font:700 15px/1.9 var(--d)}
 .an.k{border-color:var(--ok);background:#EAF7EF}.an.k b.t{color:var(--ok)}.an.w{border-color:var(--bad);background:#FDECEE}.an.w b.t{color:var(--bad)}.an .bub{border-color:currentColor;color:inherit}
 .why{background:var(--bg);border-radius:8px;padding:10px 14px;margin-top:10px}
- 
+/* แผ่นบัง */
 .ov{position:fixed;inset:0;z-index:20;background:var(--ink);color:#fff;display:grid;place-items:center;padding:24px;overflow:auto}
 .ov>div{max-width:560px;width:100%;text-align:center}.ov h2{font-size:34px;margin-bottom:12px}.ov p{margin:0 0 14px;color:#DDE3F8;font-size:19px}
 .ov.warn{background:#8E1526}.ov.warn p{color:#FFE3E7}
@@ -102,7 +104,7 @@ button{cursor:pointer;touch-action:manipulation}
  .omr{position:static;order:2}.grid{grid-template-columns:repeat(auto-fill,minmax(172px,1fr))}
  .bar{padding:8px 12px;gap:10px}.clock{font-size:23px;min-width:92px;padding:8px 10px}
 }
-@media(max-width:520px){.rv{padding:16px 12px 16px 26px}.an{flex-wrap:wrap}.f.two{grid-template-columns:minmax(0,1fr);gap:12px}.f,.phead,.pfoot,.msg{padding-left:28px;padding-right:14px}.phead h1{font-size:26px}.sheet{padding:12px 10px 32px}.nav .btn{padding:12px 10px}}
+@media(max-width:520px){.rv{margin:0 8px 14px 22px}.rv .in{padding:12px}.tot dd{font-size:26px}.tot dd.s{font-size:19px;line-height:1.75}.an{flex-wrap:wrap}.f.two{grid-template-columns:minmax(0,1fr);gap:12px}.f,.phead,.pfoot,.msg{padding-left:28px;padding-right:14px}.phead h1{font-size:26px}.sheet{padding:12px 10px 32px}.nav .btn{padding:12px 10px}}
 @media(prefers-reduced-motion:reduce){.pulse b{animation:none}}
 @media print{body{display:none!important}}
 </style>
@@ -122,7 +124,7 @@ var $=function(id){return document.getElementById(id)};
 var mem={};
 var store={get:function(k){try{return localStorage.getItem('u2:'+k)}catch(e){return mem[k]||null}},set:function(k,v){mem[k]=v;try{localStorage.setItem('u2:'+k,v)}catch(e){}},del:function(k){delete mem[k];try{localStorage.removeItem('u2:'+k)}catch(e){}}};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
- 
+/* มีสองทางติดต่อระบบ ถ้าทางหนึ่งล้มเหลว ครั้งถัดไปจะสลับไปอีกทาง */
 var WEB=API.indexOf('http')===0,useWeb=WEB;
 function flip(){if(WEB&&GAS)useWeb=!useWeb}
 function call(fn,p){
@@ -140,10 +142,10 @@ function soft(e){return e&&(e.net||e.code==='BUSY')}
 var dk=store.get('dk');
 if(!/^[a-f0-9]{32}$/.test(dk||'')){var b=new Uint8Array(16);crypto.getRandomValues(b);dk=Array.prototype.map.call(b,function(x){return('0'+x.toString(16)).slice(-2)}).join('');store.set('dk',dk)}
 
-var S=null;       
+var S=null;      /* การสอบปัจจุบัน */
 var info=null,form={},me0=null,lk=0,lt=0,view='';
 
- 
+/* ---------- หน้ากรอกข้อมูล ---------- */
 function loadInfo(){
   call('info',{}).then(function(d){info=d;document.title=d.title;if(!S)(view==='login'?marks():login())},function(e){
     if(!info)$('app').innerHTML='<div class="sheet"><div class="paper"><div class="wait"><p class="big">เชื่อมต่อระบบไม่ได้</p><p>'+esc(e.err||'ตรวจอินเทอร์เน็ต ระบบจะลองใหม่เอง')+'</p>'+(e.why?'<p class="hint">แจ้งครู: '+esc(e.why)+'</p>':'')+'</div></div></div>';
@@ -190,7 +192,7 @@ $('app').addEventListener('submit',function(e){
   })(0);
 });
 
- 
+/* ---------- สถานะการสอบ ---------- */
 function begin(aid,fresh){
   var old=null;try{old=JSON.parse(store.get('at')||'null')}catch(e){}
   if(!old||old.aid!==aid)old={aid:aid,q:0,n:0,a:[],ev:[],away:0,in:0,fl:[]};
@@ -201,7 +203,7 @@ function begin(aid,fresh){
 function keep(){if(S)store.set('at',JSON.stringify({aid:S.aid,q:S.q,n:S.n,a:S.a,ev:S.ev,away:S.away,in:S.in,fl:S.fl,ms:S.ms}))}
 function leave(msg){store.del('at');S=null;view='';clearTimeout(tm);clearTimeout(slow);ovShow('');$('dlg').hidden=true;offFS();info?login(msg):$('app').innerHTML='<div class="sheet"><div class="paper"><div class="wait"><p>กำลังเปิดหน้าเข้าสอบ</p></div></div></div>';loadInfo()}
 var tm=0,slow=0,busy=false,again=false;
- 
+/* ยังเปิดหน้าสอบไม่ได้: บอกสาเหตุและให้ทางออก แทนการหมุนรอเฉย ๆ */
 function stuck(e){
   if(!S||S.ph||view==='exam')return;view='stuck';$('exam').hidden=true;$('app').hidden=false;
   $('app').innerHTML='<div class="sheet"><div class="paper"><div class="wait"><div class="pulse"><b></b><b></b><b></b><b></b></div><div class="big">'+(e?e.net?'ติดต่อระบบสอบไม่ได้':'ระบบสอบขัดข้อง':'ระบบตอบช้ากว่าปกติ')+'</div><p>'+(e&&e.net?'ตรวจอินเทอร์เน็ตของเครื่องนี้ ระบบกำลังลองใหม่ให้เอง'+(GAS?' ถ้าเครื่องนี้ลงชื่อเข้าใช้ Google หลายบัญชี ให้เปิดลิงก์ในหน้าต่างไม่ระบุตัวตน':''):'ระบบกำลังลองใหม่ให้เอง')+(S.fails?' (ครั้งที่ '+S.fails+')':'')+'</p>'+(e&&e.why?'<p class="hint">แจ้งครู: '+esc(e.why)+'</p>':'')+'<p>ถ้ารอเกิน 1 นาที ให้กดเข้าใหม่ คำตอบที่บันทึกไว้กับระบบแล้วไม่หาย</p></div><div class="pfoot"><button type="button" class="btn wide" id="again">เข้าใหม่ด้วยเลขประจำตัว</button></div></div></div>';
@@ -251,7 +253,7 @@ function waiting(){
   $('notme').onclick=function(){form={};leave('')};
 }
 
- 
+/* ---------- แผ่นบัง: ล็อก > ออกนอกจอ > พัก > ประตูเข้า ---------- */
 var ovKey='';
 function ovShow(html,cls,key){var o=$('ov');if(!html){o.hidden=true;ovKey='';return}if(key&&key===ovKey)return;ovKey=key||'';o.className='ov '+(cls||'');o.innerHTML='<div>'+html+'</div>';o.hidden=false;var b=o.querySelector('button');if(b)b.focus()}
 function cover(){
@@ -267,7 +269,7 @@ function cover(){
 }
 var WHY={hidden:'ตรวจพบการสลับแอปหรือแท็บ',blur:'ตรวจพบการออกจากหน้าต่างสอบ',exitfs:'ออกจากโหมดเต็มจอ',split:'ตรวจพบการแบ่งหน้าจอ',shot:'ตรวจพบการจับภาพหน้าจอ'};
 
- 
+/* ---------- เต็มจอและการเฝ้าระวัง ---------- */
 var D=document,H=D.documentElement,fsOK=!!(H.requestFullscreen||H.webkitRequestFullscreen);
 function inFS(){return!!(D.fullscreenElement||D.webkitFullscreenElement)}
 function goFS(){
@@ -308,7 +310,7 @@ window.addEventListener('beforeunload',function(e){if(live()){e.preventDefault()
 window.addEventListener('online',function(){if(S)sync()});
 var wl=null;function awake(){try{if(navigator.wakeLock&&S&&S.inside)navigator.wakeLock.request('screen').then(function(x){wl=x},function(){})}catch(e){}}
 
- 
+/* ---------- กระดาษข้อสอบ ---------- */
 function drawExam(){
   view='exam';var d=S.d,w='';for(var i=0;i<140;i++)w+='<span>'+esc(d.sid+' '+d.name)+'</span>';
   $('app').hidden=true;$('app').innerHTML='';$('exam').hidden=false;
@@ -370,16 +372,17 @@ function getReview(){
   call('review',{aid:S.aid,dk:dk}).then(function(r){rvBusy=false;if(S===me)review(r)},function(e){rvBusy=false;if(S===me){if(!soft(e))view='';plan(2500+Math.random()*2500)}});
 }
 function review(r){
-  view='review';var it=r.items,ok=it?it.filter(function(x){return x.ok}).length:0,h='<div class="sheet"><div class="paper"><div class="phead"><h1>ผลการสอบ</h1><p>'+esc(S.d.name)+' ห้อง '+esc(S.d.rm)+' เลขที่ '+esc(S.d.no)+'</p></div><div class="wait"><div class="score">'+r.sc+'<small> / '+r.fu+'</small></div><div class="big">'+(r.pass?'ผ่านเกณฑ์':'ยังไม่ผ่านเกณฑ์')+' '+r.pct+'%</div><div class="kv">'+(it?'<span>ถูก <b>'+ok+' ข้อ</b></span><span>ผิดหรือไม่ตอบ <b>'+(it.length-ok)+' ข้อ</b></span>':'')+'<span>ใช้เวลา <b>'+r.mn+' นาที</b></span><span>เลขอ้างอิง <b>'+esc(S.d.ref)+'</b></span></div>'+(r.man?'<p>คะแนนนี้ครูปรับแก้แล้ว</p>':'')+'<p></p></div>';
-  if(it){h+='<div class="f"><span class="lab">สรุปรายข้อ แตะเพื่อดูเฉลย</span><div class="sum">'+it.map(function(x){return '<button type="button" data-go="'+x.n+'" class="'+(x.ok?'':'x')+'" aria-label="ข้อ '+x.n+(x.ok?' ถูก':' ผิด')+'">'+x.n+' '+(x.ok?'✓':'✗')+'</button>'}).join('')+'</div></div><div class="f"><div class="tabs"><button type="button" data-f="" aria-pressed="true">ทุกข้อ</button><button type="button" data-f="x" aria-pressed="false">เฉพาะข้อที่ผิด</button></div></div>'+
-   it.map(function(x){return '<section class="rv" id="rv'+x.n+'" data-ok="'+x.ok+'"><div class="res '+(x.ok?'g':'b')+'">ข้อ '+x.n+' '+(x.ok?'✓ ตอบถูก':x.a<0?'✗ ไม่ได้ตอบ':'✗ ตอบผิด')+'</div><p class="qt">'+esc(x.t)+'</p>'+(x.i?'<img class="qi" alt="ภาพประกอบโจทย์" draggable="false" src="'+esc(x.i)+'">':'')+x.c.map(function(c,i){var k=i===x.k,m=i===x.a;return '<div class="an '+(k?'k':m?'w':'')+'"><b class="bub">'+L[i]+'</b><span>'+esc(c)+'</span>'+(k||m?'<b class="t">'+(k&&m?'✓ คำตอบของคุณ ถูกต้อง':k?'✓ เฉลย':'✗ คำตอบของคุณ')+'</b>':'')+'</div>'}).join('')+(x.x?'<div class="why"><b>คำอธิบาย</b> '+esc(x.x)+'</div>':'')+'</section>'}).join('')}
+  view='review';var pc=r.fu?Math.round(r.sc/r.fu*10000)/100:0,lv=!r.pass?'ไม่ผ่าน':pc>=80?'ผ่าน ดีเยี่ยม':pc>=70?'ผ่าน ดี':'ผ่าน พอใช้';
+  var it=r.items,ok=it?it.filter(function(x){return x.ok}).length:0,h='<div class="sheet"><div class="paper"><div class="phead"><h1>ผลการสอบ</h1><p>'+esc(S.d.name)+' ห้อง '+esc(S.d.rm)+' เลขที่ '+esc(S.d.no)+'</p></div><div class="wait" style="padding-top:24px"><dl class="tot"><div><dt>คะแนน</dt><dd class="score1">'+r.sc+' / '+r.fu+'</dd></div><div><dt>ร้อยละ</dt><dd>'+pc+'</dd></div><div><dt>ผลประเมิน</dt><dd class="s '+(r.pass?'g':'b')+'">'+lv+'</dd></div></dl><div class="kv"><span>เกณฑ์ผ่าน <b>ร้อยละ '+r.pct+'</b></span>'+(it?'<span>ถูก <b>'+ok+' ข้อ</b></span><span>ผิด <b>'+(it.length-ok)+' ข้อ</b></span>':'')+'<span>ใช้เวลา <b>'+r.mn+' นาที</b></span><span>เลขอ้างอิง <b>'+esc(S.d.ref)+'</b></span></div>'+(r.man?'<p>คะแนนนี้ครูปรับแก้แล้ว</p>':'')+'<p></p></div>';
+  if(it){h+='<div class="f"><span class="lab">กระดาษคำตอบ: สีเขียวคือตอบถูก สีแดงคือตอบผิดหรือไม่ได้ตอบ แตะเลขข้อเพื่อดู</span><div class="sum">'+it.map(function(x){return '<button type="button" data-go="'+x.n+'" class="'+(x.ok?'':'x')+'" aria-label="ข้อ '+x.n+(x.ok?' ถูก':' ผิด')+'">'+x.n+' '+(x.ok?'✓':'✗')+'</button>'}).join('')+'</div></div><div class="f"><div class="tabs"><button type="button" data-f="" aria-pressed="true">ทุกข้อ</button><button type="button" data-f="x" aria-pressed="false">เฉพาะข้อที่ผิด</button></div></div>'+
+   it.map(function(x){return '<section class="rv'+(x.ok?'':' bad')+'" id="rv'+x.n+'" data-ok="'+x.ok+'"><div class="res"><span>ข้อ '+x.n+' '+(x.ok?'✓ ถูก':'✗ ผิด')+'</span><span>'+(x.a<0?'ไม่ได้ตอบ':'ตอบข้อ '+L[x.a])+(x.ok?'':' · เฉลยข้อ '+L[x.k])+'</span></div><div class="in"><p class="qt">'+esc(x.t)+'</p>'+(x.i?'<img class="qi" alt="ภาพประกอบโจทย์" draggable="false" src="'+esc(x.i)+'">':'')+x.c.map(function(c,i){var k=i===x.k,m=i===x.a;return '<div class="an '+(k?'k':m?'w':'')+'"><b class="bub">'+L[i]+'</b><span>'+esc(c)+'</span>'+(k||m?'<b class="t">'+(k&&m?'✓ นักเรียนเลือกข้อนี้ ถูกต้อง':k?'✓ คำตอบที่ถูก':'✗ นักเรียนเลือกข้อนี้')+'</b>':'')+'</div>'}).join('')+(x.x?'<div class="why"><b>คำอธิบาย</b> '+esc(x.x)+'</div>':'')+'</div></section>'}).join('')}
   $('app').innerHTML=h+'<div class="pfoot">'+finBtn()+'</div></div></div>';finOn();window.scrollTo(0,0);plan(60000);
   $('app').querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){fil('');$('rv'+b.dataset.go).scrollIntoView({block:'start'})}});
   var fil=function(v){$('app').querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===v)});$('app').querySelectorAll('.rv').forEach(function(e){e.hidden=v==='x'&&e.dataset.ok==='1'})};
   $('app').querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){fil(b.dataset.f)}});
 }
 
- 
+/* ---------- เริ่ม ---------- */
 var at=null;try{at=JSON.parse(store.get('at')||'null')}catch(e){}
 if(!GAS&&API.indexOf('https:')!==0&&API.indexOf('http:')!==0){$('app').innerHTML='<div class="sheet"><div class="paper"><div class="wait"><p class="big">ไฟล์นี้ยังไม่ได้เชื่อมกับระบบ</p><p>ให้ครูดาวน์โหลดไฟล์จากหลังบ้าน เมนู ตั้งค่าและลิงก์</p></div></div></div>'}
 else{if(at&&at.aid){call('info',{}).then(function(d){info=d;document.title=d.title},function(){});begin(at.aid,false)}else loadInfo()}
