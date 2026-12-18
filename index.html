@@ -197,11 +197,13 @@ function begin(aid,fresh){
   var old=null;try{old=JSON.parse(store.get('at')||'null')}catch(e){}
   if(!old||old.aid!==aid)old={aid:aid,q:0,n:0,a:[],ev:[],away:0,in:0,fl:[]};
   S=old;S.fl=S.fl||[];S.ph='';S.cur=0;S.qs=null;S.inside=false;S.fails=0;keep();
+  var rv=null;try{rv=JSON.parse(store.get('rv')||'null')}catch(e){}
+  if(rv&&rv.aid===aid){S.d=rv.d;S.ph='submitted';keepRv={aid:aid};$('exam').hidden=true;$('app').hidden=false;review(rv.r);plan(2000);return}
   if(!fresh&&S.in)ev('reload',0);
   view='';sync();
 }
 function keep(){if(S)store.set('at',JSON.stringify({aid:S.aid,q:S.q,n:S.n,a:S.a,ev:S.ev,away:S.away,in:S.in,fl:S.fl,ms:S.ms}))}
-function leave(msg){store.del('at');S=null;view='';clearTimeout(tm);clearTimeout(slow);ovShow('');$('dlg').hidden=true;offFS();info?login(msg):$('app').innerHTML='<div class="sheet"><div class="paper"><div class="wait"><p>กำลังเปิดหน้าเข้าสอบ</p></div></div></div>';loadInfo()}
+function leave(msg){store.del('at');store.del('rv');keepRv=null;S=null;view='';clearTimeout(tm);clearTimeout(slow);ovShow('');$('dlg').hidden=true;offFS();info?login(msg):$('app').innerHTML='<div class="sheet"><div class="paper"><div class="wait"><p>กำลังเปิดหน้าเข้าสอบ</p></div></div></div>';loadInfo()}
 var tm=0,slow=0,busy=false,again=false;
 /* ยังเปิดหน้าสอบไม่ได้: บอกสาเหตุและให้ทางออก แทนการหมุนรอเฉย ๆ */
 function stuck(e){
@@ -229,14 +231,14 @@ function sync(){
     busy=false;clearTimeout(slow);if(S!==me){if(S)sync();return}if(S.sending)return;again=false;
     if(soft(e)){S.fails++;net();stuck(e);return plan(Math.min(12000,1200*S.fails)+Math.random()*1500)}
     if(e.code==='DEVICE'||e.code==='GONE')return leave(e.err);
-    plan(8000);
+    plan(view==='review'?60000:8000);
   });
 }
 function phase(ph){
   if(!S)return;var was=S.ph;S.ph=ph;
   if(ph==='void'){return leave('การสอบครั้งนี้ถูกยกเลิกหรือไม่ได้เข้าทำ ถ้าต้องการสอบให้แจ้งครู')}
   if(ph==='ended')return finish(true);
-  if(ph==='submitted')return done();
+  if(ph==='submitted'){if(S.d&&S.d.nx){store.del('rv');return leave('')}return done()}
   if(ph==='waiting'){if(was!==ph||view!=='wait')waiting();annc();return cover()}
   if(S.qs&&view!=='exam')drawExam();
   if(!S.qs&&view!=='blank'){view='blank';$('app').hidden=true;$('exam').hidden=true}
@@ -306,7 +308,7 @@ D.addEventListener('keydown',function(e){
   if(k==='f12'||(c&&'pscuaf'.indexOf(k)>=0&&k.length===1)||(c&&e.shiftKey&&'ijc'.indexOf(k)>=0&&k.length===1)){e.preventDefault();if(live())ev('key',0,(c?'Ctrl+':'')+e.key)}
 },true);
 D.addEventListener('keyup',function(e){if(e.key==='PrintScreen')away('shot')});
-window.addEventListener('beforeunload',function(e){if(live()){e.preventDefault();e.returnValue=''}});
+window.addEventListener('beforeunload',function(e){if(live()||locked()){e.preventDefault();e.returnValue=''}});
 window.addEventListener('online',function(){if(S)sync()});
 var wl=null;function awake(){try{if(navigator.wakeLock&&S&&S.inside)navigator.wakeLock.request('screen').then(function(x){wl=x},function(){})}catch(e){}}
 
@@ -363,10 +365,12 @@ function done(){
     (d.auto?(c?'<div class="big">ส่งแล้ว '+c.s+' จาก '+c.n+' คน</div><div class="prog"><i style="width:'+(c.n?c.s/c.n*100:0)+'%"></i></div>':'')+'<p>คะแนนและเฉลยจะขึ้นที่หน้านี้เองเมื่อทุกคนในห้องส่งครบ อย่าปิดหน้านี้</p>':'<p>คะแนนจะขึ้นที่หน้านี้เมื่อครูประกาศผล อย่าปิดหน้านี้</p>')+'<p>นั่งอยู่ที่เดิมและงดพูดคุยจนกว่าครูจะอนุญาต</p>')}
   if(!tm||S.sent!==1){S.sent=1;plan(5000)}
 }
-function frame(h,b){var d=S.d;$('app').innerHTML='<div class="sheet"><div class="paper"><div class="phead"><h1>'+h+'</h1><p>'+esc(d.name)+' ห้อง '+esc(d.rm)+' เลขที่ '+esc(d.no)+'</p></div><div class="wait">'+b+'</div><div class="pfoot">'+finBtn()+'</div></div></div>';finOn()}
-function finBtn(){return '<button type="button" class="btn ghost wide" id="fin">ออกจากหน้านี้</button>'}
-function finOn(){$('fin').onclick=function(){var g=$('dlg');g.innerHTML='<div role="dialog" aria-modal="true" aria-labelledby="dt"><h2 id="dt">ออกจากหน้านี้ไหม</h2><p>ออกแล้วจะกลับมาดูคะแนนและเฉลยบนเครื่องนี้ไม่ได้ คะแนนถูกบันทึกกับครูแล้ว</p><div class="nav"><button class="btn ghost" id="dn">อยู่หน้านี้ต่อ</button><button class="btn" id="dy">ออก</button></div></div>';g.hidden=false;$('dn').onclick=function(){g.hidden=true};$('dy').onclick=function(){g.hidden=true;form={};leave('')};$('dn').focus()}}
-var rvBusy=false;
+function frame(h,b){var d=S.d;$('app').innerHTML='<div class="sheet"><div class="paper"><div class="phead"><h1>'+h+'</h1><p>'+esc(d.name)+' ห้อง '+esc(d.rm)+' เลขที่ '+esc(d.no)+'</p></div><div class="wait">'+b+'</div></div></div>'}
+var rvBusy=false,keepRv=null;
+/* หน้าผลสอบ: ห้ามหลุด ปุ่มย้อนกลับไม่ทำงาน ปิดหรือรีโหลดแล้วยังกลับมาหน้าเดิม */
+function locked(){return S&&(view==='review'||view==='rvload'||view.indexOf('done')===0)}
+try{history.pushState({u2:1},'',location.href)}catch(e){}
+window.addEventListener('popstate',function(){if(locked()){try{history.pushState({u2:1},'',location.href)}catch(e){}}});
 function getReview(){
   if(rvBusy)return;rvBusy=true;var me=S;
   call('review',{aid:S.aid,dk:dk}).then(function(r){rvBusy=false;if(S===me)review(r)},function(e){rvBusy=false;if(S===me){if(!soft(e))view='';plan(2500+Math.random()*2500)}});
@@ -376,7 +380,8 @@ function review(r){
   var it=r.items,ok=it?it.filter(function(x){return x.ok}).length:0,h='<div class="sheet"><div class="paper"><div class="phead"><h1>ผลการสอบ</h1><p>'+esc(S.d.name)+' ห้อง '+esc(S.d.rm)+' เลขที่ '+esc(S.d.no)+'</p></div><div class="wait" style="padding-top:24px"><dl class="tot"><div><dt>คะแนน</dt><dd class="score1">'+r.sc+' / '+r.fu+'</dd></div><div><dt>ร้อยละ</dt><dd>'+pc+'</dd></div><div><dt>ผลประเมิน</dt><dd class="s '+(r.pass?'g':'b')+'">'+lv+'</dd></div></dl><div class="kv"><span>เกณฑ์ผ่าน <b>ร้อยละ '+r.pct+'</b></span>'+(it?'<span>ถูก <b>'+ok+' ข้อ</b></span><span>ผิด <b>'+(it.length-ok)+' ข้อ</b></span>':'')+'<span>ใช้เวลา <b>'+r.mn+' นาที</b></span><span>เลขอ้างอิง <b>'+esc(S.d.ref)+'</b></span></div>'+(r.man?'<p>คะแนนนี้ครูปรับแก้แล้ว</p>':'')+'<p></p></div>';
   if(it){h+='<div class="f"><span class="lab">กระดาษคำตอบ: สีเขียวคือตอบถูก สีแดงคือตอบผิดหรือไม่ได้ตอบ แตะเลขข้อเพื่อดู</span><div class="sum">'+it.map(function(x){return '<button type="button" data-go="'+x.n+'" class="'+(x.ok?'':'x')+'" aria-label="ข้อ '+x.n+(x.ok?' ถูก':' ผิด')+'">'+x.n+' '+(x.ok?'✓':'✗')+'</button>'}).join('')+'</div></div><div class="f"><div class="tabs"><button type="button" data-f="" aria-pressed="true">ทุกข้อ</button><button type="button" data-f="x" aria-pressed="false">เฉพาะข้อที่ผิด</button></div></div>'+
    it.map(function(x){return '<section class="rv'+(x.ok?'':' bad')+'" id="rv'+x.n+'" data-ok="'+x.ok+'"><div class="res"><span>ข้อ '+x.n+' '+(x.ok?'✓ ถูก':'✗ ผิด')+'</span><span>'+(x.a<0?'ไม่ได้ตอบ':'ตอบข้อ '+L[x.a])+(x.ok?'':' · เฉลยข้อ '+L[x.k])+'</span></div><div class="in"><p class="qt">'+esc(x.t)+'</p>'+(x.i?'<img class="qi" alt="ภาพประกอบโจทย์" draggable="false" src="'+esc(x.i)+'">':'')+x.c.map(function(c,i){var k=i===x.k,m=i===x.a;return '<div class="an '+(k?'k':m?'w':'')+'"><b class="bub">'+L[i]+'</b><span>'+esc(c)+'</span>'+(k||m?'<b class="t">'+(k&&m?'✓ นักเรียนเลือกข้อนี้ ถูกต้อง':k?'✓ คำตอบที่ถูก':'✗ นักเรียนเลือกข้อนี้')+'</b>':'')+'</div>'}).join('')+(x.x?'<div class="why"><b>คำอธิบาย</b> '+esc(x.x)+'</div>':'')+'</div></section>'}).join('')}
-  $('app').innerHTML=h+'<div class="pfoot">'+finBtn()+'</div></div></div>';finOn();window.scrollTo(0,0);plan(60000);
+  $('app').innerHTML=h+'<div class="pfoot"><p class="hint" style="text-align:center">หน้านี้จะอยู่จนกว่าครูจะเริ่มการสอบรอบถัดไป</p></div></div></div>';window.scrollTo(0,0);plan(60000);
+  if(!keepRv||keepRv.aid!==S.aid)store.set('rv',JSON.stringify({aid:S.aid,d:S.d,r:r}));keepRv={aid:S.aid};
   $('app').querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){fil('');$('rv'+b.dataset.go).scrollIntoView({block:'start'})}});
   var fil=function(v){$('app').querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===v)});$('app').querySelectorAll('.rv').forEach(function(e){e.hidden=v==='x'&&e.dataset.ok==='1'})};
   $('app').querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){fil(b.dataset.f)}});
