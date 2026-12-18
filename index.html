@@ -90,6 +90,11 @@ button{cursor:pointer;touch-action:manipulation}
 .an{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:9px;padding:9px 13px;margin-bottom:7px}.an>span{flex:1;min-width:0;overflow-wrap:anywhere}.an b.t{flex:none;font:700 15px/1.9 var(--d)}
 .an.k{border-color:var(--ok);background:#EAF7EF}.an.k b.t{color:var(--ok)}.an.w{border-color:var(--bad);background:#FDECEE}.an.w b.t{color:var(--bad)}.an .bub{border-color:currentColor;color:inherit}
 .why{background:var(--bg);border-radius:8px;padding:10px 14px;margin-top:10px}
+/* ป๊อปอัปอัตโนมัติ */
+.pop{pointer-events:none;position:fixed;left:50%;top:78px;transform:translateX(-50%);z-index:30;background:var(--ink);color:#fff;border-radius:14px;padding:14px 24px;width:max-content;max-width:min(540px,92vw);text-align:center;box-shadow:0 12px 32px rgba(20,28,64,.35);animation:pin .25s ease-out;font-size:18px}
+.pop b{display:block;font:700 26px/1.3 var(--d)}.pop.red{background:var(--bad)}.pop.ok{background:var(--ok)}
+@keyframes pin{from{opacity:0;transform:translate(-50%,-14px)}}
+.cd10{position:fixed;right:18px;bottom:18px;z-index:30;background:var(--bad);color:#fff;border-radius:50%;width:104px;height:104px;display:grid;place-items:center;font:700 50px/1 var(--d);font-variant-numeric:tabular-nums;box-shadow:0 8px 24px rgba(198,40,59,.4)}
 /* แผ่นบัง */
 .ov{position:fixed;inset:0;z-index:20;background:var(--ink);color:#fff;display:grid;place-items:center;padding:24px;overflow:auto}
 .ov>div{max-width:560px;width:100%;text-align:center}.ov h2{font-size:34px;margin-bottom:12px}.ov p{margin:0 0 14px;color:#DDE3F8;font-size:19px}
@@ -114,6 +119,7 @@ button{cursor:pointer;touch-action:manipulation}
 <div id="exam" hidden></div>
 <div id="dlg" class="dlg" hidden></div>
 <div id="ov" class="ov" hidden></div>
+<div id="pop" class="pop" role="alert" hidden></div><div id="cd" class="cd10" aria-hidden="true" hidden></div>
 <script>
 (function(){
 'use strict';
@@ -160,7 +166,7 @@ function login(msg){
    '<p class="msg" id="lm" role="alert"'+(msg?'':' hidden')+'>'+esc(msg||'')+'</p>'+
    '<div class="f two"><div class="code">'+inp('sid','เลขประจำตัวนักเรียน','inputmode="numeric" maxlength="13"')+'</div><div class="code">'+inp('code','รหัสห้องสอบ 6 หลัก (ดูบนจอหน้าห้อง)','inputmode="numeric" maxlength="6"')+'</div></div>'+
    '<div class="f"><span class="lab">ข้อมูลนักเรียน</span><div id="me" aria-live="polite"></div></div>'+
-   '<div class="f"><span class="lab">กติกาก่อนเข้าสอบ</span><ul class="rules"><li>หน้าจอจะเป็นโหมดเต็มจอ ห้ามสลับแอป เปิดแท็บอื่น หรือแบ่งหน้าจอ</li><li>ทำผิดครบ '+info.max+' ครั้ง ข้อสอบจะถูกล็อกหรือเก็บทันที และครูเห็นทุกครั้งที่เกิดขึ้น</li><li>แต่ละคนได้ลำดับข้อและตัวเลือกไม่เหมือนกัน</li><li>คำตอบบันทึกอัตโนมัติ ถ้าเน็ตหลุดให้อยู่หน้าเดิม</li></ul></div>'+
+   '<div class="f"><span class="lab">กติกาก่อนเข้าสอบ</span><ul class="rules"><li>เมื่อครูกดเริ่ม ข้อสอบจะเปิดขึ้นเอง ไม่ต้องกดอะไร เลือกคำตอบแล้วระบบจะไปข้อถัดไปและบันทึกให้เอง</li><li>หมดเวลาแล้วระบบส่งคำตอบให้อัตโนมัติ ห้ามสลับแอป เปิดแท็บอื่น หรือแบ่งหน้าจอ</li><li>ทำผิดครบ '+info.max+' ครั้ง ข้อสอบจะถูกล็อกหรือเก็บทันที และครูเห็นทุกครั้งที่เกิดขึ้น</li><li>แต่ละคนได้ลำดับข้อและตัวเลือกไม่เหมือนกัน</li><li>คำตอบบันทึกอัตโนมัติ ถ้าเน็ตหลุดให้อยู่หน้าเดิม</li></ul></div>'+
    '<div class="f"><label class="ck"><input type="checkbox" id="pl"><span>ข้าพเจ้าจะทำข้อสอบด้วยตนเอง ไม่ใช้อุปกรณ์อื่น ไม่ขอหรือให้ความช่วยเหลือผู้อื่น และยอมรับให้ระบบบันทึกพฤติกรรมระหว่างสอบ</span></label></div>'+
    '<div class="pfoot"><button class="btn wide" id="lb">แสดงข้อมูลของฉัน</button></div></form></div>';
   card();if(form.sid&&form.code)look();
@@ -181,7 +187,7 @@ $('app').addEventListener('input',function(e){if(e.target.type!=='text')return;e
 function lmsg(t){var m=$('lm');if(!m)return;m.hidden=!t;m.textContent=t||'';if(t)m.scrollIntoView({block:'center'})}
 $('app').addEventListener('submit',function(e){
   e.preventDefault();if(!form.sid)return lmsg('กรอกเลขประจำตัวนักเรียน');if((form.code||'').length!==6)return lmsg('กรอกรหัสห้องสอบ 6 หลัก');if(!me0)return look();if(!$('pl').checked)return lmsg('อ่านและติ๊กยอมรับคำรับรองก่อนเข้าห้องสอบ');
-  var bt=$('lb');bt.disabled=true;bt.textContent='กำลังเข้าห้องสอบ';lmsg('');
+  var bt=$('lb');bt.disabled=true;sound();goFS();bt.textContent='กำลังเข้าห้องสอบ';lmsg('');
   (function go(n){
     call('join',{sid:form.sid,code:form.code,dk:dk,ua:navigator.userAgent}).then(function(d){
       begin(d.aid,true);
@@ -226,7 +232,7 @@ function sync(){
     if(!S)return;
     if(again){again=false;return plan(50)}
     var j=Math.random();
-    plan(S.ev.length?300:S.ph==='doing'&&S.q!==p.q?1500:d.ph==='doing'&&S.inside&&!S.qs?300:d.ph==='waiting'||d.ph==='locked'||d.ph==='paused'?4500+j*3000:d.ph==='submitted'?(d.rev?60000:7000+j*4000):15000+j*6000);
+    plan(S.ev.length?300:S.ph==='doing'&&S.q!==p.q?1500:d.ph==='doing'&&S.inside&&!S.qs?300:d.ph==='waiting'?2500+j*1500:d.ph==='locked'||d.ph==='paused'?4500+j*3000:d.ph==='submitted'?(d.rev?60000:7000+j*4000):15000+j*6000);
   },function(e){
     busy=false;clearTimeout(slow);if(S!==me){if(S)sync();return}if(S.sending)return;again=false;
     if(soft(e)){S.fails++;net();stuck(e);return plan(Math.min(12000,1200*S.fails)+Math.random()*1500)}
@@ -240,18 +246,22 @@ function phase(ph){
   if(ph==='ended')return finish(true);
   if(ph==='submitted'){if(S.d&&S.d.nx){store.del('rv');return leave('')}return done()}
   if(ph==='waiting'){if(was!==ph||view!=='wait')waiting();annc();return cover()}
+  autoIn();
   if(S.qs&&view!=='exam')drawExam();
   if(!S.qs&&view!=='blank'){view='blank';$('app').hidden=true;$('exam').hidden=true}
-  if(ph!=='locked'&&was==='locked'){S.away=0;S.awayNow=false;S.inside=false;keep()}
-  if(was==='paused'&&ph==='doing'&&(D.hidden||!D.hasFocus()||(S.fs&&!inFS())))S.inside=false;
+  if(ph!=='locked'&&was==='locked'){S.away=0;S.awayNow=false;keep();pop('ครูปลดล็อกแล้ว','ทำข้อสอบต่อได้เลย คำตอบเดิมยังอยู่ครบ','ok',4000,1)}
+  if(ph==='doing'&&was==='waiting')pop('เริ่มสอบแล้ว','เวลา '+S.d.dur+' นาที เลือกคำตอบได้เลย','ok',4000,2);
+  if(ph==='doing'&&was==='paused')pop('สอบต่อได้แล้ว','เวลาเริ่มเดินต่อ','ok',3500,1);
+  if(ph==='paused'&&was!=='paused')beep(1);
+  if(ph==='locked'&&was!=='locked')beep(2);
   net();annc();cover();
 }
-function annc(){var e=$('an');if(!e||!S)return;var m=S.d&&S.d.msg,l=left(),w=S.warn;
+function annc(){var e=$('an');if(!e||!S)return;var m=S.d&&S.d.msg,l=left(),w=S.warn;if(m&&S.mp!==m.i&&S.ms!==m.i){S.mp=m.i;pop('ประกาศจากครู',m.t,'',8000,2)}
   var h=w?'<span>'+w+'</span>':m&&S.ms!==m.i?'<span>ประกาศจากครู: '+esc(m.t)+'</span><button type="button" id="ao">รับทราบ</button>':'';
   if(e.dataset.h===h)return;e.dataset.h=h;e.innerHTML=h;e.hidden=!h;e.className='ann'+(w?' red':'');if($('ao'))$('ao').onclick=function(){S.ms=m.i;keep();annc()}}
 function waiting(){
   view='wait';var d=S.d;$('exam').hidden=true;$('app').hidden=false;
-  $('app').innerHTML='<div class="sheet"><div class="paper"><div class="phead"><h1>'+esc(info?info.title:'แบบทดสอบ')+'</h1><p>'+esc(info?info.sub:'')+'</p></div><div class="wait"><div class="pulse"><b></b><b></b><b></b><b></b></div><div class="big">เข้าห้องสอบแล้ว รอครูกดเริ่ม</div><div class="kv"><span>ชื่อ <b>'+esc(d.name)+'</b></span><span>ห้อง <b>'+esc(d.rm)+'</b></span><span>เลขที่ <b>'+esc(d.no)+'</b></span><span>เวลาสอบ <b>'+d.dur+' นาที</b></span></div><div id="an" class="ann" role="status" hidden></div><p>หน้านี้จะเปลี่ยนเองเมื่อครูเริ่มสอบ ระหว่างรอให้ปิดแอปอื่นและเปิดโหมดห้ามรบกวน</p></div><div class="pfoot"><button type="button" class="btn ghost wide" id="notme">ข้อมูลไม่ใช่ของฉัน กลับไปกรอกใหม่</button></div></div></div>';
+  $('app').innerHTML='<div class="sheet"><div class="paper"><div class="phead"><h1>'+esc(info?info.title:'แบบทดสอบ')+'</h1><p>'+esc(info?info.sub:'')+'</p></div><div class="wait"><div class="pulse"><b></b><b></b><b></b><b></b></div><div class="big">เข้าห้องสอบแล้ว รอครูกดเริ่ม</div><div class="kv"><span>ชื่อ <b>'+esc(d.name)+'</b></span><span>ห้อง <b>'+esc(d.rm)+'</b></span><span>เลขที่ <b>'+esc(d.no)+'</b></span><span>เวลาสอบ <b>'+d.dur+' นาที</b></span></div><div id="an" class="ann" role="status" hidden></div><p>เมื่อครูกดเริ่ม ข้อสอบจะเปิดขึ้นเองทันที ไม่ต้องกดอะไร ระหว่างรอให้ปิดแอปอื่นและเปิดโหมดห้ามรบกวน</p></div><div class="pfoot"><button type="button" class="btn ghost wide" id="notme">ข้อมูลไม่ใช่ของฉัน กลับไปกรอกใหม่</button></div></div></div>';
   $('notme').onclick=function(){form={};leave('')};
 }
 
@@ -263,9 +273,8 @@ function cover(){
   if(ph==='waiting'||ph==='submitted'||ph==='ended'||!ph)return ovShow('');
   if(ph==='locked')return ovShow('<h2>ข้อสอบถูกล็อก</h2><p>ยกมือแจ้งครู เมื่อครูปลดล็อกแล้วหน้านี้จะเปิดเอง คำตอบเดิมยังอยู่ครบ และเวลายังเดินต่อ</p><p>'+esc(d.name)+' ห้อง '+esc(d.rm)+' เลขที่ '+esc(d.no)+'</p>','warn','lock');
   if(S.awayNow){var n=Math.min(d.max||3,(d.kb||0)+S.ev.reduce(function(s,e){return s+(e.s||0)},0)),dots='';for(var i=0;i<(d.max||3);i++)dots+='<i class="'+(i<n?'on':'')+'"></i>';
-    return ovShow('<h2>'+esc(WHY[S.awayK]||'ออกจากหน้าสอบ')+'</h2><div class="dots" aria-label="เตือนแล้ว '+n+' จาก '+(d.max||3)+' ครั้ง">'+dots+'</div><p>เตือนแล้ว '+n+' จาก '+(d.max||3)+' ครั้ง ครูได้รับแจ้งแล้ว กลับเข้าสอบทันที เพราะทุก 20 วินาทีที่ออกไปจะนับเพิ่มอีก 1 ครั้ง</p><button class="btn" id="ret">กลับเข้าสอบ</button>','warn','away'+n),$('ret')&&($('ret').onclick=comeBack)}
+    return ovShow('<h2>'+esc(WHY[S.awayK]||'ออกจากหน้าสอบ')+'</h2><div class="dots" aria-label="เตือนแล้ว '+n+' จาก '+(d.max||3)+' ครั้ง">'+dots+'</div><p>เตือนแล้ว '+n+' จาก '+(d.max||3)+' ครั้ง ครูได้รับแจ้งแล้ว กลับมาที่หน้านี้ ระบบจะพากลับเข้าข้อสอบเอง ทุก 20 วินาทีที่ออกไปจะนับเพิ่มอีก 1 ครั้ง</p><button class="btn" id="ret">กลับเข้าสอบทันที</button>','warn','away'+n),$('ret')&&($('ret').onclick=function(){comeBack(false)})}
   if(ph==='paused')return ovShow('<h2>ครูพักการสอบชั่วคราว</h2><p>เวลาหยุดเดินแล้ว นั่งอยู่กับที่และอย่าออกจากหน้านี้</p>','','pause');
-  if(!S.inside)return ovShow('<h2>'+(S.in?'กลับเข้าทำข้อสอบ':'เริ่มสอบแล้ว')+'</h2><p>แตะปุ่มด้านล่างเพื่อเข้าโหมดเต็มจอ จากนั้นห้ามออกจากหน้านี้จนกว่าจะส่งข้อสอบ</p><button class="btn" id="gate">เข้าทำข้อสอบ</button>','','gate'),$('gate')&&($('gate').onclick=enter);
   if(!S.qs)return ovShow('<h2>กำลังเปิดข้อสอบ</h2><p>รอสักครู่</p>','','load');
   ovShow('');
 }
@@ -282,26 +291,38 @@ function offFS(){try{if(inFS())(D.exitFullscreen||D.webkitExitFullscreen).call(D
 function ev(k,s,d){if(!S)return;S.ev.push({n:++S.n,k:k,s:s||0,d:d||''});keep()}
 function live(){return S&&S.inside&&S.ph==='doing'}
 var settle=0;
-function enter(){goFS().then(function(ok){if(!S)return;settle=Date.now()+900;S.inside=true;S.fs=ok;ev('enter',0);if(S.away){var sc=Math.round((Date.now()-S.away)/1000);S.away=0;S.awayNow=false;ev('back',Math.min(5,Math.floor(sc/20)),'หายไป '+sc+' วินาที')}if(!ok)ev('nofs',0);try{if(screen.isExtended)ev('multi',0)}catch(e){}awake();cover();sync()})}
-function comeBack(){
-  goFS().then(function(ok){
-    if(!S)return;if(D.hidden)return;if(S.fs&&!ok&&(S.rf=(S.rf||0)+1)<4)return;if(S.fs&&!ok){S.fs=false;ev('nofs',0)}S.rf=0;
+function autoIn(){
+  if(!S||S.inside||!(S.ph==='doing'||S.ph==='locked'||S.ph==='paused'))return;
+  settle=Date.now()+1500;S.inside=true;S.fs=inFS();ev('enter',0);
+  if(S.away){var sc=Math.round((Date.now()-S.away)/1000);S.away=0;S.awayNow=false;ev('back',Math.min(5,Math.floor(sc/20)),'หายไป '+sc+' วินาที')}
+  if(!fsOK)ev('nofs',0);try{if(screen.isExtended)ev('multi',0)}catch(e){}awake();
+}
+/* กลับเข้าสอบ: อัตโนมัติเมื่อกลับมาที่หน้านี้ หรือแตะปุ่มเพื่อกลับทันที */
+function comeBack(auto){
+  (auto?Promise.resolve(inFS()):goFS()).then(function(ok){
+    if(!S||!S.awayNow||D.hidden)return;S.fs=ok;
     var sec=Math.round((Date.now()-S.away)/1000);settle=Date.now()+900;S.awayNow=false;S.away=0;
     ev('back',Math.min(5,Math.floor(sec/20)),'หายไป '+sec+' วินาที');S.inside=true;awake();ovKey='';cover();sync();
   });
 }
+/* แตะหน้าจอครั้งใดก็ตาม: เปิดเสียงแจ้งเตือนและกลับเข้าเต็มจอ (เบราว์เซอร์ต้องให้ผู้ใช้แตะก่อน) */
+function arm(){sound();if(S&&!S.sending&&fsOK&&!inFS()&&(S.ph==='doing'||S.ph==='waiting'||S.ph==='paused')&&!S.awayNow)goFS().then(function(ok){if(ok&&S){settle=Date.now()+900;S.fs=true}})}
+D.addEventListener('pointerdown',arm,true);
+var actx=null;function sound(){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){}}
+function beep(n){n=n||1;try{if(actx)for(var i=0;i<n;i++){var o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+i*.3;o.frequency.value=880;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+.25)}}catch(e){}try{navigator.vibrate&&navigator.vibrate(n>1?[220,120,220]:220)}catch(e){}}
+var popT=0;function pop(t,x,cls,ms,n){var p=$('pop');p.className='pop '+(cls||'');p.innerHTML='<b>'+esc(t)+'</b>'+(x?'<span>'+esc(x)+'</span>':'');p.hidden=false;beep(n);clearTimeout(popT);popT=setTimeout(function(){p.hidden=true},ms||5000)}
 function away(k){
   if(!live()||S.awayNow||S.sending)return;
   S.awayNow=true;S.away=Date.now();S.awayK=k;ev(k,1);$('dlg').hidden=true;cover();sync();
 }
 D.addEventListener('visibilitychange',function(){if(D.hidden)away('hidden');else{awake();if(S)sync()}});
 window.addEventListener('blur',function(){setTimeout(function(){if(Date.now()>settle&&!D.hasFocus())away('blur')},900)});
-['fullscreenchange','webkitfullscreenchange'].forEach(function(n){D.addEventListener(n,function(){if(!inFS()&&S&&S.fs&&Date.now()>settle)away('exitfs')})});
+['fullscreenchange','webkitfullscreenchange'].forEach(function(n){D.addEventListener(n,function(){if(!inFS()&&S&&S.fs&&Date.now()>settle){S.fs=false;away('exitfs')}})});
 var rz=0;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){
   if(!live()||Date.now()<settle)return;var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if(!ios&&window.outerWidth>0&&(window.outerWidth<screen.availWidth*.8))away('split');
 },900)});
-setInterval(function(){if(live()&&!S.awayNow&&Date.now()>settle){if(S.fs&&!inFS())away('exitfs');else if(!D.hasFocus()&&!D.hidden){S.nf=(S.nf||0)+1;if(S.nf>=3)away('blur')}else S.nf=0}},1000);
+setInterval(function(){if(S&&S.awayNow&&!S.sending&&!D.hidden&&D.hasFocus()&&Date.now()-S.away>=3000)comeBack(true);if(live()&&!S.awayNow&&Date.now()>settle){if(S.fs&&!inFS()){S.fs=false;away('exitfs')}else if(!D.hasFocus()&&!D.hidden){S.nf=(S.nf||0)+1;if(S.nf>=3)away('blur')}else S.nf=0}},1000);
 ['copy','cut','paste','contextmenu','dragstart'].forEach(function(n){D.addEventListener(n,function(e){if(!S||view==='login')return;e.preventDefault();if(n==='copy'&&live())ev('copy',0)})});
 D.addEventListener('keydown',function(e){
   if(!S)return;var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey;
@@ -319,7 +340,9 @@ function drawExam(){
   $('exam').innerHTML='<header class="bar"><div class="who"><b>'+esc(d.name)+'</b><span>ห้อง '+esc(d.rm)+' เลขที่ '+esc(d.no)+'</span></div><div class="clock" id="clk" role="timer" aria-label="เวลาที่เหลือ">--:--</div></header><div id="an" class="ann" role="status" hidden></div><div class="work"><section><div class="qbox"><div class="wm" aria-hidden="true">'+w+'</div><div id="q"></div></div><div class="nav"><button class="btn ghost" id="pv">ข้อก่อนหน้า</button><button class="btn" id="nx">ข้อถัดไป</button></div></section><aside class="omr"><h3>กระดาษคำตอบ</h3><div class="grid" id="om"></div><p class="save" id="sv" role="status"></p><button class="btn wide" id="sb" style="margin-top:10px">ส่งข้อสอบ</button></aside></div>';
   $('pv').onclick=function(){go(S.cur-1)};$('nx').onclick=function(){S.cur===S.qs.length-1?ask():go(S.cur+1)};$('sb').onclick=ask;
   $('om').onclick=function(e){var r=e.target.closest('.row');if(r)go(+r.dataset.i)};
-  $('q').onclick=function(e){if(e.target.id==='fg'){S.fl[S.cur]=S.fl[S.cur]?0:1;keep();return paint()}var c=e.target.closest('.ch');if(!c||S.ph!=='doing'||S.sending)return;S.a[S.cur]=+c.dataset.i;S.q++;keep();paint();net();clearTimeout(tm);plan(2500)};
+  $('q').onclick=function(e){if(e.target.id==='fg'){S.fl[S.cur]=S.fl[S.cur]?0:1;keep();return paint()}var c=e.target.closest('.ch');if(!c||S.ph!=='doing'||S.sending)return;var was=S.a[S.cur];S.a[S.cur]=+c.dataset.i;S.q++;keep();paint();net();clearTimeout(tm);plan(2500);
+    if(was==null){var nx=-1,me=S.cur;for(var k=1;k<=S.qs.length;k++){var j=(me+k)%S.qs.length;if(S.a[j]==null){nx=j;break}}
+      setTimeout(function(){if(!S||S.cur!==me||view!=='exam')return;if(nx>=0)go(nx);else pop('ตอบครบทุกข้อแล้ว','ตรวจทานได้ แล้วกดส่งข้อสอบ หรือรอหมดเวลา ระบบจะส่งให้เอง','ok',6000,1)},450)}};
   go(0);tick();
 }
 function go(i){if(!S||!S.qs||i<0||i>=S.qs.length)return;S.cur=i;paint();$('exam').scrollIntoView({block:'start'})}
@@ -330,10 +353,11 @@ function paint(){
   $('pv').disabled=S.cur===0;$('nx').textContent=S.cur===S.qs.length-1?'ตรวจทานและส่ง':'ข้อถัดไป';
 }
 function minLeft(){return S&&S.minAt&&S.ph==='doing'?Math.max(0,Math.ceil((S.minAt-performance.now())/1000)):0}
+var TH=[[600,'เหลือเวลา 10 นาที'],[300,'เหลือเวลา 5 นาที'],[60,'เหลือเวลา 1 นาที']];
 function left(){return S&&S.endAt!=null?S.endAt-performance.now():null}
 function tick(){
   if(!S||view!=='exam')return;var c=$('clk'),l=left();
-  if(c&&l!=null&&S.ph!=='paused'){var s=Math.max(0,Math.ceil(l/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);c.textContent=(h?h+':'+('0'+m).slice(-2):m)+':'+('0'+s%60).slice(-2);c.classList.toggle('red',s<=60);if(l<=0&&!S.sending&&S.ph==='doing')finish(true);var w=s<=60?'เหลือเวลาไม่ถึง 1 นาที ตรวจคำตอบให้เรียบร้อย ระบบจะส่งให้เองเมื่อหมดเวลา':s<=300&&s>285&&S.d.dur>5?'เหลือเวลา 5 นาที':'';if(w!==(S.warn||'')){S.warn=w;annc()}}
+  if(c&&l!=null&&S.ph!=='paused'){var s=Math.max(0,Math.ceil(l/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);c.textContent=(h?h+':'+('0'+m).slice(-2):m)+':'+('0'+s%60).slice(-2);c.classList.toggle('red',s<=60);if(l<=0&&!S.sending&&S.ph==='doing')finish(true);var ps=S.ps,hit=null;S.ps=s;if(S.ph==='doing'&&!S.sending&&ps!=null&&ps>s&&s>5)TH.forEach(function(t){if(ps>t[0]&&s<=t[0])hit=t});if(hit){var un=S.a.filter(function(v){return v==null}).length;pop(hit[1],(un?'ยังไม่ได้ตอบ '+un+' ข้อ · ':'ตอบครบแล้ว · ')+'หมดเวลาแล้วระบบส่งให้อัตโนมัติ',hit[0]<=60?'red':'',6000,hit[0]<=60?3:2)}var cd=$('cd'),on=s<=10&&s>0&&S.ph==='doing'&&!S.sending;cd.hidden=!on;if(on&&cd.textContent!==String(s))cd.textContent=s;var w=s<=60?'เหลือเวลาไม่ถึง 1 นาที ตรวจคำตอบให้เรียบร้อย ระบบจะส่งให้เองเมื่อหมดเวลา':s<=300&&s>285&&S.d.dur>5?'เหลือเวลา 5 นาที':'';if(w!==(S.warn||'')){S.warn=w;annc()}}
   var sb=$('sb'),mn=minLeft();if(sb){sb.disabled=mn>0;var bt=mn>0?'ส่งได้ในอีก '+Math.floor(mn/60)+':'+('0'+mn%60).slice(-2):'ส่งข้อสอบ';if(sb.textContent!==bt)sb.textContent=bt}
   setTimeout(tick,250);
 }
@@ -345,8 +369,8 @@ function ask(){
   g.hidden=false;$('dn').onclick=function(){g.hidden=true};if($('dy'))$('dy').onclick=function(){g.hidden=true;finish(false)};$('dn').focus();
 }
 function finish(auto){
-  if(!S||S.sending)return;S.sending=true;clearTimeout(tm);$('dlg').hidden=true;var me=S;
-  ovShow('<h2>'+(auto?'หมดเวลาหรือครูปิดห้องสอบแล้ว':'กำลังส่งข้อสอบ')+'</h2><p id="fs">กำลังส่งคำตอบ อย่าเพิ่งปิดหน้านี้</p>','','send');
+  if(!S||S.sending)return;S.sending=true;clearTimeout(tm);$('dlg').hidden=true;$('cd').hidden=true;var me=S;if(auto)beep(3);
+  ovShow('<h2>'+(auto?'หมดเวลาสอบ':'กำลังส่งข้อสอบ')+'</h2><p id="fs">'+(auto?'ระบบกำลังส่งคำตอบให้อัตโนมัติ ไม่ต้องกดอะไร อย่าเพิ่งปิดหน้านี้':'กำลังส่งคำตอบ อย่าเพิ่งปิดหน้านี้')+'</p>','','send');
   (function go(n){
     if(S!==me)return;
     call('submit',{aid:S.aid,dk:dk,q:S.q+1,a:S.a}).then(function(d){if(S!==me)return;S.sending=false;S.d=d;S.ph=d.ph;S.ev=[];d.ph==='void'?phase('void'):done()},function(e){
